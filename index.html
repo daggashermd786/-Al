@@ -1,0 +1,671 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b16">
+<title>HASAN ALI | Islamic Quran Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --bg:#071b16;
+ --panel:#0e2b22;
+ --panel2:#153b2e;
+ --gold:#d8b66a;
+ --gold2:#f4dfa6;
+ --white:#fffdf5;
+ --muted:#a9bcb0;
+ --border:#294b3d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--white);
+ font-family:'DM Sans',sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+header{
+ position:sticky;top:0;z-index:100;
+ background:#071b16ed;
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--border);
+}
+.nav{
+ max-width:1200px;margin:auto;padding:14px 4%;
+ display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:22px;font-weight:800;color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted)}
+.navlinks{display:flex;gap:22px}
+.navlinks a{font-size:13px;color:var(--muted)}
+.navlinks a:hover{color:var(--gold)}
+.menu{display:none}
+.hero{
+ max-width:1200px;margin:auto;padding:75px 4%;
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:40px;
+}
+.tag{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.1;margin:18px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);line-height:1.9}
+.hero-art{
+ min-height:340px;border:1px solid #536a45;
+ border-radius:28px;
+ background:radial-gradient(circle,#23583c,#0b251c 70%);
+ display:grid;place-items:center;text-align:center;
+}
+.moon{font-size:110px;color:var(--gold2)}
+.hero-art p{letter-spacing:5px;color:var(--gold)}
+.btn{
+ background:linear-gradient(135deg,#efd58d,#b68b43);
+ color:#10251a;border:0;border-radius:10px;
+ padding:12px 19px;font-weight:800;
+}
+.btn2{
+ background:transparent;color:var(--gold2);
+ border:1px solid var(--border);border-radius:10px;
+ padding:11px 17px;
+}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.container{max-width:1200px;margin:auto;padding:20px 4%}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:12px;margin-bottom:40px;
+}
+.stat,.card{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:16px;padding:20px;
+}
+.stat strong{display:block;color:var(--gold);font-size:28px}
+.stat span{color:var(--muted);font-size:12px}
+section{padding:35px 0}
+.heading{margin-bottom:23px}
+.heading h2{font-size:28px;margin:8px 0}
+.heading p{color:var(--muted);font-size:13px}
+.reader{
+ display:grid;grid-template-columns:310px 1fr;gap:17px;
+}
+.panel{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:16px;padding:17px;min-width:0;
+}
+.search,.select{
+ width:100%;background:#061a14;
+ color:white;border:1px solid var(--border);
+ padding:12px;border-radius:9px;margin-bottom:12px;
+}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{
+ flex:1;background:#071b16;color:var(--muted);
+ border:1px solid var(--border);padding:11px;
+ border-radius:9px;
+}
+.tab.active{background:#1a6044;color:white}
+.list{height:420px;overflow:auto}
+.item{
+ display:flex;width:100%;align-items:center;gap:10px;
+ padding:11px;margin-bottom:7px;
+ background:#0a241b;color:white;
+ border:1px solid transparent;border-radius:10px;
+ text-align:left;
+}
+.item:hover,.item.active{border-color:var(--gold)}
+.number{
+ border:1px solid var(--border);padding:7px;
+ border-radius:8px;color:var(--gold);
+}
+.item-name{flex:1}
+.item-name b{display:block;font-size:13px}
+.item-name small{color:var(--muted);font-size:10px}
+.arabic{font-family:'Amiri',serif;direction:rtl}
+.reader-head{
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:12px;
+ border-bottom:1px solid var(--border);
+ padding-bottom:15px;
+}
+.reader-head h3{margin:0}
+.reader-head p{color:var(--muted);font-size:12px}
+.bismillah{
+ text-align:center;font-size:30px;
+ color:var(--gold2);margin:25px 0;
+}
+.ayah{
+ padding:20px 3px;border-bottom:1px solid var(--border);
+}
+.ayah-text{
+ font-family:'Amiri',serif;
+ font-size:29px;line-height:2.1;
+ direction:rtl;text-align:right;
+}
+.ayah-meta{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:10px 0;
+}
+.ayah-no{font-size:11px;color:var(--gold)}
+.translation{color:#c5d2c9;line-height:1.9;font-size:14px}
+.small-btn{
+ padding:7px 10px;background:#173c2e;
+ color:var(--gold2);border:1px solid var(--border);
+ border-radius:7px;font-size:11px;
+}
+.audio{
+ background:#061b14;padding:15px;
+ border:1px solid var(--border);
+ border-radius:12px;margin:15px 0;
+}
+audio{width:100%;margin-top:10px}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+}
+.tool{text-align:center}
+.tool h3{color:var(--gold)}
+.tool p{color:var(--muted);font-size:13px;line-height:1.7}
+.count{font-size:50px;color:var(--gold)}
+.name-card{text-align:center}
+.name-card .arabic{font-size:35px;color:var(--gold)}
+.name-card p{font-size:13px;color:var(--muted)}
+.dua{margin:12px 0;padding:16px;background:#0a241b;border-radius:12px}
+.dua .arabic{font-size:25px;text-align:right;line-height:2}
+.dua p{color:var(--muted);font-size:12px}
+.footer{
+ border-top:1px solid var(--border);
+ padding:30px;text-align:center;
+ color:var(--muted);font-size:12px;
+}
+.notice{color:var(--muted);font-size:12px;line-height:1.7}
+.empty{text-align:center;color:var(--muted);padding:35px}
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr;padding-top:45px}
+ .reader{grid-template-columns:1fr}
+ .list{height:250px}
+ .grid{grid-template-columns:1fr 1fr}
+ .navlinks{display:none;position:absolute;top:65px;left:0;
+ right:0;background:var(--bg);padding:20px;flex-direction:column}
+ .navlinks.open{display:flex}
+ .menu{display:block;background:none;color:white;border:1px solid var(--border);padding:9px}
+}
+@media(max-width:550px){
+ .stats{grid-template-columns:1fr 1fr}
+ .grid{grid-template-columns:1fr}
+ .hero h1{font-size:42px}
+ .panel{padding:12px}
+ .ayah-text{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="nav">
+  <div class="logo">
+   ۞ HASAN ALI
+   <small>ISLAMIC QURAN PORTAL</small>
+  </div>
+  <nav class="navlinks" id="navlinks">
+   <a href="#home">Home</a>
+   <a href="#quran">Quran Pak</a>
+   <a href="#qari">Qari</a>
+   <a href="#tools">Islamic Tools</a>
+   <a href="#duas">Duas</a>
+   <a href="#about">About</a>
+  </nav>
+  <button class="menu" onclick="toggleMenu()">☰</button>
+ </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+ <div>
+  <div class="tag">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <h1>Welcome to <span>HASAN ALI</span></h1>
+  <p>
+   Read the Holy Quran, listen to beautiful recitations,
+   explore Islamic knowledge and make your daily connection
+   with Allah.
+  </p>
+  <div class="actions">
+   <button class="btn" onclick="go('quran')">Read Quran</button>
+   <button class="btn2" onclick="go('tools')">Explore Tools</button>
+  </div>
+ </div>
+ <div class="hero-art">
+  <div>
+   <div class="moon">☾</div>
+   <p>READ • LISTEN • REFLECT</p>
+   <div class="arabic" style="font-size:28px;color:#f4dfa6">
+    القرآن الكريم
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="container">
+ <div class="stats">
+  <div class="stat"><strong>114</strong><span>Surahs</span></div>
+  <div class="stat"><strong>30</strong><span>Paras / Juz</span></div>
+  <div class="stat"><strong>6236</strong><span>Ayahs</span></div>
+  <div class="stat"><strong>99</strong><span>Names of Allah</span></div>
+ </div>
+
+<section id="quran">
+ <div class="heading">
+  <div class="tag">THE HOLY QURAN</div>
+  <h2>Complete Quran Pak</h2>
+  <p>Choose any Surah or Para and start reading.</p>
+ </div>
+
+ <div class="reader">
+  <div class="panel">
+   <div class="tabs">
+    <button class="tab active" id="surahTab" onclick="setMode('surah')">Surah</button>
+    <button class="tab" id="juzTab" onclick="setMode('juz')">30 Paras</button>
+   </div>
+   <input class="search" id="search" placeholder="Search Surah or Para..." oninput="renderList()">
+   <div class="list" id="chapterList">
+    <div class="empty">Loading Quran index...</div>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="reader-head">
+    <div>
+     <h3 id="readerTitle">Select a Surah</h3>
+     <p id="readerInfo">Arabic Quran and translation</p>
+    </div>
+   </div>
+
+   <label>Translation</label>
+   <select class="select" id="translation" onchange="reloadCurrent()">
+    <option value="ur.jalandhry">Urdu - Jalandhari</option>
+    <option value="en.sahih">English - Sahih International</option>
+   </select>
+
+   <div id="audioBox" class="audio">
+    <label>SELECT QARI</label>
+    <select class="select" id="reciter">
+     <option value="ar.alafasy">Mishary Rashid Alafasy</option>
+     <option value="ar.abdurrahmaansudais">Abdur Rahman Al Sudais</option>
+     <option value="ar.husary">Mahmoud Khalil Al-Husary</option>
+     <option value="ar.minshawi">Mohamed Siddiq Al-Minshawi</option>
+    </select>
+    <button class="small-btn" onclick="playSurah()">Play Surah</button>
+    <audio id="player" controls></audio>
+    <p class="notice" id="audioStatus">Choose a Surah to listen.</p>
+   </div>
+
+   <div id="verses">
+    <div class="empty">Select a Surah or Para to begin.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="qari">
+ <div class="heading">
+  <div class="tag">QURAN RECITATION</div>
+  <h2>Beautiful Quran Reciters</h2>
+  <p>Select your favourite Qari in the Quran player.</p>
+ </div>
+ <div class="grid">
+  <div class="card tool">
+   <h3>Mishary Alafasy</h3>
+   <p>Quran recitation</p>
+   <button class="small-btn" onclick="chooseQari('ar.alafasy')">Select Qari</button>
+  </div>
+  <div class="card tool">
+   <h3>Abdur Rahman Sudais</h3>
+   <p>Quran recitation</p>
+   <button class="small-btn" onclick="chooseQari('ar.abdurrahmaansudais')">Select Qari</button>
+  </div>
+  <div class="card tool">
+   <h3>Mahmoud Al-Husary</h3>
+   <p>Quran recitation</p>
+   <button class="small-btn" onclick="chooseQari('ar.husary')">Select Qari</button>
+  </div>
+ </div>
+</section>
+
+<section id="tools">
+ <div class="heading">
+  <div class="tag">DAILY IBADAH</div>
+  <h2>Islamic Tools</h2>
+ </div>
+ <div class="grid">
+  <div class="card tool">
+   <h3>Digital Tasbeeh</h3>
+   <div class="count" id="count">0</div>
+   <button class="btn" onclick="addCount()">Count +1</button>
+   <button class="small-btn" onclick="resetCount()">Reset</button>
+  </div>
+  <div class="card tool">
+   <h3>Continue Reading</h3>
+   <p>Continue from your last saved Surah.</p>
+   <button class="small-btn" onclick="continueReading()">Continue</button>
+  </div>
+  <div class="card tool">
+   <h3>Saved Ayahs</h3>
+   <p>Open the Ayahs you have bookmarked.</p>
+   <button class="small-btn" onclick="showBookmarks()">My Bookmarks</button>
+  </div>
+ </div>
+</section>
+
+<section id="names">
+ <div class="heading">
+  <div class="tag">ASMA UL HUSNA</div>
+  <h2>99 Names of Allah</h2>
+  <p>Explore the beautiful names of Allah.</p>
+ </div>
+ <div class="card name-card">
+  <div class="arabic" id="nameArabic">الرَّحْمَٰنُ</div>
+  <h3 id="nameEnglish">Ar-Rahman</h3>
+  <p id="nameMeaning">The Most Merciful</p>
+  <button class="small-btn" onclick="nextName()">Next Name →</button>
+ </div>
+</section>
+
+<section id="duas">
+ <div class="heading">
+  <div class="tag">DAILY REMEMBRANCE</div>
+  <h2>Quranic Duas</h2>
+ </div>
+ <div class="card">
+  <div class="dua">
+   <div class="arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
+   <p>Our Lord, grant us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.</p>
+   <small>Surah Al-Baqarah 2:201</small>
+  </div>
+  <div class="dua">
+   <div class="arabic">رَبِّ زِدْنِي عِلْمًا</div>
+   <p>My Lord, increase me in knowledge.</p>
+   <small>Surah Taha 20:114</small>
+  </div>
+  <div class="dua">
+   <div class="arabic">رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا</div>
+   <p>Our Lord, do not let our hearts deviate after You have guided us.</p>
+   <small>Surah Aal-e-Imran 3:8</small>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="card">
+  <div class="tag">ABOUT US</div>
+  <h2>HASAN ALI Islamic Portal</h2>
+  <p class="notice">
+   This platform is designed to make Quran reading and listening
+   accessible. Quran text, translations and recitation data are
+   provided through AlQuran Cloud API. Please verify religious
+   translations and references with trusted scholars.
+  </p>
+ </div>
+</section>
+
+</div>
+</main>
+
+<footer class="footer">
+ © <span id="year"></span> HASAN ALI Islamic Quran Portal.
+ <br>Read Quran • Listen • Learn • Remember Allah
+</footer>
+
+<script>
+const API="https://api.alquran.cloud/v1";
+
+let surahs=[];
+let mode="surah";
+let selected=null;
+let tasbeeh=0;
+let lastSurah=1;
+let currentAudio="";
+let nameIndex=0;
+
+const $=id=>document.getElementById(id);
+
+function go(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+function toggleMenu(){
+ $("navlinks").classList.toggle("open");
+}
+
+$("year").textContent=new Date().getFullYear();
+
+async function api(path){
+ const response=await fetch(API+path);
+ if(!response.ok)throw Error("API connection failed");
+ const result=await response.json();
+ if(result.code!==200)throw Error(result.status||"API error");
+ return result.data;
+}
+
+async function init(){
+ try{
+  surahs=await api("/surah");
+  renderList();
+ }catch(e){
+  $("chapterList").innerHTML=
+  '<div class="empty">Internet/API connection unavailable. Refresh the page.</div>';
+ }
+}
+
+function setMode(value){
+ mode=value;
+ $("surahTab").classList.toggle("active",value==="surah");
+ $("juzTab").classList.toggle("active",value==="juz");
+ $("search").value="";
+ renderList();
+}
+
+function renderList(){
+ let query=$("search").value.toLowerCase();
+ let html="";
+
+ if(mode==="surah"){
+  surahs.filter(s=>
+   (s.englishName+" "+s.name+" "+s.number).toLowerCase().includes(query)
+  ).forEach(s=>{
+   html+=`
+   <button class="item ${selected===s.number?"active":""}"
+   onclick="loadQuran('surah',${s.number})">
+    <span class="number">${s.number}</span>
+    <span class="item-name">
+     <b>${escapeHTML(s.englishName)}</b>
+     <small>${s.numberOfAyahs} Ayahs · ${s.revelationType}</small>
+    </span>
+    <span class="arabic">${escapeHTML(s.name)}</span>
+   </button>`;
+  });
+ }else{
+  for(let n=1;n<=30;n++){
+   if(!("para "+n+" juz "+n).includes(query))continue;
+   html+=`
+   <button class="item" onclick="loadQuran('juz',${n})">
+    <span class="number">${n}</span>
+    <span class="item-name"><b>Para ${n}</b><small>Juz ${n}</small></span>
+    <span class="arabic">الجزء ${n}</span>
+   </button>`;
+  }
+ }
+
+ $("chapterList").innerHTML=html||'<div class="empty">No results found.</div>';
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+async function loadQuran(type,number){
+ selected=type==="surah"?number:null;
+ if(type==="surah")lastSurah=number;
+ localStorage.setItem("hasanLastSurah",lastSurah);
+
+ $("verses").innerHTML='<div class="empty">Loading Quran...</div>';
+
+ try{
+  const translation=$("translation").value;
+  let arabic,translated;
+
+  if(type==="surah"){
+   const data=await api(
+    `/surah/${number}/editions/quran-uthmani,${translation}`
+   );
+   arabic=data[0];
+   translated=data[1];
+   $("readerTitle").textContent=
+    arabic.englishName+" · "+arabic.name;
+  }else{
+   const data=await api(
+    `/juz/${number}/editions/quran-uthmani,${translation}`
+   );
+   arabic=data[0];
+   translated=data[1];
+   $("readerTitle").textContent="Para "+number+" · Juz "+number;
+  }
+
+  $("readerInfo").textContent=arabic.ayahs.length+" Ayahs";
+
+  let html="";
+
+  if(type==="surah" && number!==1 && number!==9){
+   html+='<div class="bismillah arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>';
+  }
+
+  arabic.ayahs.forEach((a,i)=>{
+   const translationText=translated.ayahs[i]?.text||"";
+   html+=`
+   <article class="ayah">
+    <div class="ayah-text">${escapeHTML(a.text)}</div>
+    <div class="ayah-meta">
+     <span class="ayah-no">
+      Ayah ${a.numberInSurah||a.number}
+     </span>
+     <div>
+      <button class="small-btn"
+       onclick="playAyah(${a.number})">▶ Listen</button>
+      <button class="small-btn"
+       onclick="saveAyah(${a.number})">☆ Save</button>
+     </div>
+    </div>
+    <div class="translation">${escapeHTML(translationText)}</div>
+   </article>`;
+  });
+
+  $("verses").innerHTML=html;
+  if(type==="surah")setAudio(number);
+  $("quran").scrollIntoView({behavior:"smooth"});
+
+ }catch(e){
+  $("verses").innerHTML=
+   '<div class="empty">Unable to load Quran. Please try again.</div>';
+ }
+}
+
+function reloadCurrent(){
+ if(selected)loadQuran("surah",selected);
+}
+
+function chooseQari(id){
+ $("reciter").value=id;
+ if(selected)setAudio(selected);
+ go("quran");
+}
+
+function setAudio(number){
+ const reciter=$("reciter").value;
+ currentAudio=
+ `https://cdn.islamic.network/quran/audio-surah/128/${reciter}/${number}.mp3`;
+ $("player").src=currentAudio;
+ $("audioStatus").textContent="Surah recitation is ready.";
+}
+
+function playSurah(){
+ if(!currentAudio){
+  alert("Please select a Surah first.");
+  return;
+ }
+ $("player").play().catch(()=>alert("Audio could not start."));
+}
+
+function playAyah(number){
+ const reciter=$("reciter").value;
+ $("player").src=
+ `https://cdn.islamic.network/quran/audio/128/${reciter}/${number}.mp3`;
+ $("audioStatus").textContent="Ayah audio: "+number;
+ $("player").play().catch(()=>alert("Audio unavailable."));
+}
+
+function addCount(){
+ tasbeeh++;
+ $("count").textContent=tasbeeh;
+}
+function resetCount(){
+ tasbeeh=0;
+ $("count").textContent=0;
+}
+
+function saveAyah(number){
+ let saved=JSON.parse(localStorage.getItem("hasanBookmarks")||"[]");
+ if(!saved.includes(number))saved.push(number);
+ localStorage.setItem("hasanBookmarks",JSON.stringify(saved));
+ alert("Ayah saved successfully.");
+}
+
+function showBookmarks(){
+ let saved=JSON.parse(localStorage.getItem("hasanBookmarks")||"[]");
+ alert(saved.length?
+ "Saved Ayah numbers: "+saved.join(", "):
+ "You have not saved any Ayahs yet.");
+}
+
+function continueReading(){
+ let number=Number(localStorage.getItem("hasanLastSurah"))||1;
+ loadQuran("surah",number);
+}
+
+$("reciter").onchange=()=>{
+ if(selected)setAudio(selected);
+};
+
+/* 99 Names of Allah - sample display.
+   Expand with a verified complete Asma ul Husna source. */
+
+const names=[
+ ["الرَّحْمَٰنُ","Ar-Rahman","The Most Merciful"],
+ ["الرَّحِيمُ","Ar-Raheem","The Especially Merciful"],
+ ["الْمَلِكُ","Al-Malik","The King"],
+ ["الْقُدُّوسُ","Al-Quddus","The Most Holy"],
+ ["السَّلَامُ","As-Salam","The Source of Peace"],
+ ["الْمُؤْمِنُ","Al-Mumin","The Giver of Faith"],
+ ["الْمُهَيْمِنُ","Al-Muhaymin","The Guardian"],
+ ["الْعَزِيزُ","Al-Aziz","The Almighty"],
+ ["الْجَبَّارُ","Al-Jabbar","The Compeller"],
+ ["الْمُتَكَبِّرُ","Al-Mutakabbir","The Supreme"]
+];
+
+function nextName(){
+ nameIndex=(nameIndex+1)%names.length;
+ const n=names[nameIndex];
+ $("nameArabic").textContent=n[0];
+ $("nameEnglish").textContent=n[1];
+ $("nameMeaning").textContent=n[2];
+}
+
+init();
+</script>
+</body>
+</html>

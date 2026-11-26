@@ -4,202 +4,219 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071b16">
-<title>HASAN ALI | Islamic Quran Portal</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#080d18">
+<title>BAGGA-SHER-MD | Official Commands</title>
 
 <style>
-:root {
- --bg:#071b16;
- --panel:#0e2b22;
- --panel2:#153b2e;
- --gold:#d8b66a;
- --gold2:#f4dfa6;
- --white:#fffdf5;
- --muted:#a9bcb0;
- --border:#294b3d;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+*{margin:0;padding:0;box-sizing:border-box}
 body{
- margin:0;
- background:var(--bg);
- color:var(--white);
- font-family:'DM Sans',sans-serif;
+  font-family:Arial,sans-serif;
+  background:#080d18;
+  color:#fff;
+  min-height:100vh;
 }
-button,input,select{font:inherit}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
 header{
- position:sticky;top:0;z-index:100;
- background:#071b16ed;
- backdrop-filter:blur(15px);
- border-bottom:1px solid var(--border);
+  padding:25px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #202b40;
+  background:#0c1424;
 }
-.nav{
- max-width:1200px;margin:auto;padding:14px 4%;
- display:flex;align-items:center;justify-content:space-between;
+.logo{
+  font-size:23px;
+  font-weight:900;
+  color:#42b9ff;
+  letter-spacing:1px;
 }
-.logo{font-size:22px;font-weight:800;color:var(--gold)}
-.logo small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted)}
-.navlinks{display:flex;gap:22px}
-.navlinks a{font-size:13px;color:var(--muted)}
-.navlinks a:hover{color:var(--gold)}
-.menu{display:none}
+.logo span{color:white}
+.header-link{
+  color:#42b9ff;
+  text-decoration:none;
+  font-size:13px;
+}
 .hero{
- max-width:1200px;margin:auto;padding:75px 4%;
- display:grid;grid-template-columns:1fr 1fr;
- align-items:center;gap:40px;
+  text-align:center;
+  padding:65px 15px 35px;
 }
-.tag{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold}
-.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.1;margin:18px 0}
-.hero h1 span{color:var(--gold)}
-.hero p{color:var(--muted);line-height:1.9}
-.hero-art{
- min-height:340px;border:1px solid #536a45;
- border-radius:28px;
- background:radial-gradient(circle,#23583c,#0b251c 70%);
- display:grid;place-items:center;text-align:center;
+.hero h1{
+  font-size:38px;
+  margin-bottom:12px;
 }
-.moon{font-size:110px;color:var(--gold2)}
-.hero-art p{letter-spacing:5px;color:var(--gold)}
-.btn{
- background:linear-gradient(135deg,#efd58d,#b68b43);
- color:#10251a;border:0;border-radius:10px;
- padding:12px 19px;font-weight:800;
+.hero h1 span{color:#42b9ff}
+.hero p{color:#a5b4ca;line-height:1.7}
+.status{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:20px;
+  padding:9px 15px;
+  border:1px solid #25415b;
+  border-radius:30px;
+  color:#57dca1;
+  font-size:12px;
 }
-.btn2{
- background:transparent;color:var(--gold2);
- border:1px solid var(--border);border-radius:10px;
- padding:11px 17px;
+.dot{
+  width:8px;height:8px;
+  background:#45d99a;
+  border-radius:50%;
 }
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.container{max-width:1200px;margin:auto;padding:20px 4%}
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+}
 .stats{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:12px;margin-bottom:40px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-bottom:25px;
 }
-.stat,.card{
- background:var(--panel);
- border:1px solid var(--border);
- border-radius:16px;padding:20px;
+.stat{
+  background:#101b2d;
+  border:1px solid #22344c;
+  border-radius:13px;
+  padding:20px;
+  text-align:center;
 }
-.stat strong{display:block;color:var(--gold);font-size:28px}
-.stat span{color:var(--muted);font-size:12px}
-section{padding:35px 0}
-.heading{margin-bottom:23px}
-.heading h2{font-size:28px;margin:8px 0}
-.heading p{color:var(--muted);font-size:13px}
-.reader{
- display:grid;grid-template-columns:310px 1fr;gap:17px;
+.stat h2{color:#42b9ff;font-size:27px}
+.stat p{color:#9aabc0;font-size:12px;margin-top:7px}
+.search-area{
+  display:flex;
+  gap:10px;
+  margin:20px 0;
 }
-.panel{
- background:var(--panel);border:1px solid var(--border);
- border-radius:16px;padding:17px;min-width:0;
+input,select{
+  background:#101b2d;
+  border:1px solid #2a3c54;
+  border-radius:10px;
+  padding:14px;
+  color:white;
+  outline:none;
+  min-width:0;
 }
-.search,.select{
- width:100%;background:#061a14;
- color:white;border:1px solid var(--border);
- padding:12px;border-radius:9px;margin-bottom:12px;
+input{flex:1}
+select{width:145px}
+button{
+  background:#168fe0;
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:12px 18px;
+  cursor:pointer;
+  font-weight:bold;
 }
-.tabs{display:flex;gap:8px;margin-bottom:12px}
-.tab{
- flex:1;background:#071b16;color:var(--muted);
- border:1px solid var(--border);padding:11px;
- border-radius:9px;
+button:hover{background:#0876bd}
+.section-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:30px 0 15px;
 }
-.tab.active{background:#1a6044;color:white}
-.list{height:420px;overflow:auto}
-.item{
- display:flex;width:100%;align-items:center;gap:10px;
- padding:11px;margin-bottom:7px;
- background:#0a241b;color:white;
- border:1px solid transparent;border-radius:10px;
- text-align:left;
+.section-title h2{font-size:20px}
+.section-title small{color:#8ba0b9}
+.commands{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
 }
-.item:hover,.item.active{border-color:var(--gold)}
-.number{
- border:1px solid var(--border);padding:7px;
- border-radius:8px;color:var(--gold);
+.command{
+  background:#101b2d;
+  border:1px solid #243750;
+  border-radius:13px;
+  padding:20px;
+  transition:.2s;
 }
-.item-name{flex:1}
-.item-name b{display:block;font-size:13px}
-.item-name small{color:var(--muted);font-size:10px}
-.arabic{font-family:'Amiri',serif;direction:rtl}
-.reader-head{
- display:flex;justify-content:space-between;
- align-items:center;flex-wrap:wrap;gap:12px;
- border-bottom:1px solid var(--border);
- padding-bottom:15px;
+.command:hover{
+  border-color:#168fe0;
+  transform:translateY(-2px);
 }
-.reader-head h3{margin:0}
-.reader-head p{color:var(--muted);font-size:12px}
-.bismillah{
- text-align:center;font-size:30px;
- color:var(--gold2);margin:25px 0;
+.command-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  margin-bottom:13px;
 }
-.ayah{
- padding:20px 3px;border-bottom:1px solid var(--border);
+.command-name{
+  font-size:19px;
+  font-weight:bold;
+  color:#43baff;
+  overflow-wrap:anywhere;
 }
-.ayah-text{
- font-family:'Amiri',serif;
- font-size:29px;line-height:2.1;
- direction:rtl;text-align:right;
+.category{
+  background:#18344c;
+  color:#75caff;
+  font-size:10px;
+  padding:6px 9px;
+  border-radius:20px;
 }
-.ayah-meta{
- display:flex;justify-content:space-between;
- align-items:center;margin:10px 0;
+.command p{
+  color:#b5c2d2;
+  font-size:13px;
+  line-height:1.7;
+  margin-bottom:12px;
 }
-.ayah-no{font-size:11px;color:var(--gold)}
-.translation{color:#c5d2c9;line-height:1.9;font-size:14px}
-.small-btn{
- padding:7px 10px;background:#173c2e;
- color:var(--gold2);border:1px solid var(--border);
- border-radius:7px;font-size:11px;
+.usage{
+  background:#080f1c;
+  padding:11px;
+  border-radius:8px;
+  color:#7ed0ff;
+  font-size:13px;
+  overflow-wrap:anywhere;
 }
-.audio{
- background:#061b14;padding:15px;
- border:1px solid var(--border);
- border-radius:12px;margin:15px 0;
+.file{
+  color:#7289a6;
+  font-size:10px;
+  margin-top:12px;
 }
-audio{width:100%;margin-top:10px}
-.grid{
- display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+.empty{
+  grid-column:1/-1;
+  text-align:center;
+  padding:35px;
+  color:#9aabc0;
+  background:#101b2d;
+  border-radius:12px;
 }
-.tool{text-align:center}
-.tool h3{color:var(--gold)}
-.tool p{color:var(--muted);font-size:13px;line-height:1.7}
-.count{font-size:50px;color:var(--gold)}
-.name-card{text-align:center}
-.name-card .arabic{font-size:35px;color:var(--gold)}
-.name-card p{font-size:13px;color:var(--muted)}
-.dua{margin:12px 0;padding:16px;background:#0a241b;border-radius:12px}
-.dua .arabic{font-size:25px;text-align:right;line-height:2}
-.dua p{color:var(--muted);font-size:12px}
-.footer{
- border-top:1px solid var(--border);
- padding:30px;text-align:center;
- color:var(--muted);font-size:12px;
+.loader{
+  text-align:center;
+  padding:45px;
+  color:#42b9ff;
 }
-.notice{color:var(--muted);font-size:12px;line-height:1.7}
-.empty{text-align:center;color:var(--muted);padding:35px}
-@media(max-width:850px){
- .hero{grid-template-columns:1fr;padding-top:45px}
- .reader{grid-template-columns:1fr}
- .list{height:250px}
- .grid{grid-template-columns:1fr 1fr}
- .navlinks{display:none;position:absolute;top:65px;left:0;
- right:0;background:var(--bg);padding:20px;flex-direction:column}
- .navlinks.open{display:flex}
- .menu{display:block;background:none;color:white;border:1px solid var(--border);padding:9px}
+.error{
+  color:#ff9b9b;
+  text-align:center;
+  padding:20px;
+  line-height:1.8;
 }
-@media(max-width:550px){
- .stats{grid-template-columns:1fr 1fr}
- .grid{grid-template-columns:1fr}
- .hero h1{font-size:42px}
- .panel{padding:12px}
- .ayah-text{font-size:25px}
+.update-box{
+  margin-top:30px;
+  background:#101b2d;
+  border:1px solid #243750;
+  border-radius:13px;
+  padding:20px;
+}
+.update-box h3{color:#42b9ff;margin-bottom:12px}
+.update-box p{font-size:13px;color:#a5b4ca;line-height:1.8}
+footer{
+  text-align:center;
+  padding:30px 15px;
+  color:#73869f;
+  font-size:12px;
+  margin-top:40px;
+  border-top:1px solid #202b40;
+}
+footer strong{color:#42b9ff}
+@media(max-width:650px){
+  .commands{grid-template-columns:1fr}
+  .stats{gap:8px}
+  .stat{padding:13px 5px}
+  .stat h2{font-size:22px}
+  .hero h1{font-size:29px}
+  header{padding:20px}
+  .search-area{flex-wrap:wrap}
+  input{width:100%;flex-basis:100%}
+  select{flex:1}
 }
 </style>
 </head>
@@ -207,465 +224,487 @@ audio{width:100%;margin-top:10px}
 <body>
 
 <header>
- <div class="nav">
-  <div class="logo">
-   ۞ HASAN ALI
-   <small>ISLAMIC QURAN PORTAL</small>
-  </div>
-  <nav class="navlinks" id="navlinks">
-   <a href="#home">Home</a>
-   <a href="#quran">Quran Pak</a>
-   <a href="#qari">Qari</a>
-   <a href="#tools">Islamic Tools</a>
-   <a href="#duas">Duas</a>
-   <a href="#about">About</a>
-  </nav>
-  <button class="menu" onclick="toggleMenu()">☰</button>
- </div>
+  <div class="logo">BAGGASHER <span>MD</span></div>
+  <a class="header-link"
+     href="https://github.com/bgashyr648-ops/bagga"
+     target="_blank">GITHUB REPOSITORY ↗</a>
 </header>
 
-<main>
-
-<section class="hero" id="home">
- <div>
-  <div class="tag">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-  <h1>Welcome to <span>HASAN ALI</span></h1>
-  <p>
-   Read the Holy Quran, listen to beautiful recitations,
-   explore Islamic knowledge and make your daily connection
-   with Allah.
-  </p>
-  <div class="actions">
-   <button class="btn" onclick="go('quran')">Read Quran</button>
-   <button class="btn2" onclick="go('tools')">Explore Tools</button>
+<section class="hero">
+  <h1>NOBITA <span>MD</span></h1>
+  <p>Official Commands & Features Documentation</p>
+  <p>All commands, usage and latest updates in one place.</p>
+  <div class="status">
+    <span class="dot"></span>
+    <span id="statusText">Connecting to GitHub...</span>
   </div>
- </div>
- <div class="hero-art">
-  <div>
-   <div class="moon">☾</div>
-   <p>READ • LISTEN • REFLECT</p>
-   <div class="arabic" style="font-size:28px;color:#f4dfa6">
-    القرآن الكريم
-   </div>
-  </div>
- </div>
 </section>
 
-<div class="container">
- <div class="stats">
-  <div class="stat"><strong>114</strong><span>Surahs</span></div>
-  <div class="stat"><strong>30</strong><span>Paras / Juz</span></div>
-  <div class="stat"><strong>6236</strong><span>Ayahs</span></div>
-  <div class="stat"><strong>99</strong><span>Names of Allah</span></div>
- </div>
+<main class="container">
 
-<section id="quran">
- <div class="heading">
-  <div class="tag">THE HOLY QURAN</div>
-  <h2>Complete Quran Pak</h2>
-  <p>Choose any Surah or Para and start reading.</p>
- </div>
-
- <div class="reader">
-  <div class="panel">
-   <div class="tabs">
-    <button class="tab active" id="surahTab" onclick="setMode('surah')">Surah</button>
-    <button class="tab" id="juzTab" onclick="setMode('juz')">30 Paras</button>
-   </div>
-   <input class="search" id="search" placeholder="Search Surah or Para..." oninput="renderList()">
-   <div class="list" id="chapterList">
-    <div class="empty">Loading Quran index...</div>
-   </div>
-  </div>
-
-  <div class="panel">
-   <div class="reader-head">
-    <div>
-     <h3 id="readerTitle">Select a Surah</h3>
-     <p id="readerInfo">Arabic Quran and translation</p>
+  <div class="stats">
+    <div class="stat">
+      <h2 id="totalCommands">0</h2>
+      <p>TOTAL COMMANDS</p>
     </div>
-   </div>
+    <div class="stat">
+      <h2 id="totalFiles">0</h2>
+      <p>PLUGIN FILES</p>
+    </div>
+    <div class="stat">
+      <h2 id="lastUpdate">--</h2>
+      <p>LAST SYNC</p>
+    </div>
+  </div>
 
-   <label>Translation</label>
-   <select class="select" id="translation" onchange="reloadCurrent()">
-    <option value="ur.jalandhry">Urdu - Jalandhari</option>
-    <option value="en.sahih">English - Sahih International</option>
-   </select>
+  <div class="section-title">
+    <h2>Available Commands</h2>
+    <small id="resultCount">Loading...</small>
+  </div>
 
-   <div id="audioBox" class="audio">
-    <label>SELECT QARI</label>
-    <select class="select" id="reciter">
-     <option value="ar.alafasy">Mishary Rashid Alafasy</option>
-     <option value="ar.abdurrahmaansudais">Abdur Rahman Al Sudais</option>
-     <option value="ar.husary">Mahmoud Khalil Al-Husary</option>
-     <option value="ar.minshawi">Mohamed Siddiq Al-Minshawi</option>
+  <div class="search-area">
+    <input
+      id="search"
+      type="search"
+      placeholder="Search commands..."
+      oninput="renderCommands()">
+
+    <select id="category" onchange="renderCommands()">
+      <option value="all">All Categories</option>
     </select>
-    <button class="small-btn" onclick="playSurah()">Play Surah</button>
-    <audio id="player" controls></audio>
-    <p class="notice" id="audioStatus">Choose a Surah to listen.</p>
-   </div>
 
-   <div id="verses">
-    <div class="empty">Select a Surah or Para to begin.</div>
-   </div>
+    <button onclick="loadRepository()">Refresh</button>
   </div>
- </div>
-</section>
 
-<section id="qari">
- <div class="heading">
-  <div class="tag">QURAN RECITATION</div>
-  <h2>Beautiful Quran Reciters</h2>
-  <p>Select your favourite Qari in the Quran player.</p>
- </div>
- <div class="grid">
-  <div class="card tool">
-   <h3>Mishary Alafasy</h3>
-   <p>Quran recitation</p>
-   <button class="small-btn" onclick="chooseQari('ar.alafasy')">Select Qari</button>
+  <div id="commands" class="commands">
+    <div class="loader">Loading Nobita MD Commands...</div>
   </div>
-  <div class="card tool">
-   <h3>Abdur Rahman Sudais</h3>
-   <p>Quran recitation</p>
-   <button class="small-btn" onclick="chooseQari('ar.abdurrahmaansudais')">Select Qari</button>
-  </div>
-  <div class="card tool">
-   <h3>Mahmoud Al-Husary</h3>
-   <p>Quran recitation</p>
-   <button class="small-btn" onclick="chooseQari('ar.husary')">Select Qari</button>
-  </div>
- </div>
-</section>
 
-<section id="tools">
- <div class="heading">
-  <div class="tag">DAILY IBADAH</div>
-  <h2>Islamic Tools</h2>
- </div>
- <div class="grid">
-  <div class="card tool">
-   <h3>Digital Tasbeeh</h3>
-   <div class="count" id="count">0</div>
-   <button class="btn" onclick="addCount()">Count +1</button>
-   <button class="small-btn" onclick="resetCount()">Reset</button>
+  <div class="update-box">
+    <h3>LIVE REPOSITORY UPDATES</h3>
+    <p id="updateInfo">
+      Connecting to your GitHub repository...
+    </p>
+    <p style="margin-top:10px">
+      Repository:
+      <a style="color:#42b9ff"
+         href="https://github.com/bgashyr648-ops/bagga"
+         target="_blank">bgashyr648-ops/bagga</a>
+    </p>
   </div>
-  <div class="card tool">
-   <h3>Continue Reading</h3>
-   <p>Continue from your last saved Surah.</p>
-   <button class="small-btn" onclick="continueReading()">Continue</button>
-  </div>
-  <div class="card tool">
-   <h3>Saved Ayahs</h3>
-   <p>Open the Ayahs you have bookmarked.</p>
-   <button class="small-btn" onclick="showBookmarks()">My Bookmarks</button>
-  </div>
- </div>
-</section>
 
-<section id="names">
- <div class="heading">
-  <div class="tag">ASMA UL HUSNA</div>
-  <h2>99 Names of Allah</h2>
-  <p>Explore the beautiful names of Allah.</p>
- </div>
- <div class="card name-card">
-  <div class="arabic" id="nameArabic">الرَّحْمَٰنُ</div>
-  <h3 id="nameEnglish">Ar-Rahman</h3>
-  <p id="nameMeaning">The Most Merciful</p>
-  <button class="small-btn" onclick="nextName()">Next Name →</button>
- </div>
-</section>
-
-<section id="duas">
- <div class="heading">
-  <div class="tag">DAILY REMEMBRANCE</div>
-  <h2>Quranic Duas</h2>
- </div>
- <div class="card">
-  <div class="dua">
-   <div class="arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
-   <p>Our Lord, grant us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.</p>
-   <small>Surah Al-Baqarah 2:201</small>
-  </div>
-  <div class="dua">
-   <div class="arabic">رَبِّ زِدْنِي عِلْمًا</div>
-   <p>My Lord, increase me in knowledge.</p>
-   <small>Surah Taha 20:114</small>
-  </div>
-  <div class="dua">
-   <div class="arabic">رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا</div>
-   <p>Our Lord, do not let our hearts deviate after You have guided us.</p>
-   <small>Surah Aal-e-Imran 3:8</small>
-  </div>
- </div>
-</section>
-
-<section id="about">
- <div class="card">
-  <div class="tag">ABOUT US</div>
-  <h2>HASAN ALI Islamic Portal</h2>
-  <p class="notice">
-   This platform is designed to make Quran reading and listening
-   accessible. Quran text, translations and recitation data are
-   provided through AlQuran Cloud API. Please verify religious
-   translations and references with trusted scholars.
-  </p>
- </div>
-</section>
-
-</div>
 </main>
 
-<footer class="footer">
- © <span id="year"></span> HASAN ALI Islamic Quran Portal.
- <br>Read Quran • Listen • Learn • Remember Allah
+<footer>
+  <strong>BAGGASHER MD</strong><br><br>
+  Developed By BAGGASHER MD<br>
+  © 2026 All Rights Reserved.
 </footer>
 
 <script>
-const API="https://api.alquran.cloud/v1";
+const OWNER = "bgashyr648-ops";
+const REPO = "bagga";
+const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
 
-let surahs=[];
-let mode="surah";
-let selected=null;
-let tasbeeh=0;
-let lastSurah=1;
-let currentAudio="";
-let nameIndex=0;
+let allCommands = [];
+let lastCommit = "";
+let loading = false;
 
-const $=id=>document.getElementById(id);
-
-function go(id){
- document.getElementById(id).scrollIntoView({behavior:"smooth"});
-}
-function toggleMenu(){
- $("navlinks").classList.toggle("open");
+function getField(source, field) {
+  const escaped = field.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const regex = new RegExp(
+    `\\b${escaped}\\s*:\\s*(['"\x60])([\\s\\S]*?)\\1`
+  );
+  const match = source.match(regex);
+  return match ? match[2].trim() : "";
 }
 
-$("year").textContent=new Date().getFullYear();
+function getArrayField(source, field) {
+  const escaped = field.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const regex = new RegExp(
+    `\\b${escaped}\\s*:\\s*\\[([\\s\\S]*?)\\]`
+  );
+  const match = source.match(regex);
+  if (!match) return [];
 
-async function api(path){
- const response=await fetch(API+path);
- if(!response.ok)throw Error("API connection failed");
- const result=await response.json();
- if(result.code!==200)throw Error(result.status||"API error");
- return result.data;
+  return [...match[1].matchAll(/['"\x60]([^'"\x60]+)['"\x60]/g)]
+    .map(item => item[1].trim())
+    .filter(Boolean);
 }
 
-async function init(){
- try{
-  surahs=await api("/surah");
-  renderList();
- }catch(e){
-  $("chapterList").innerHTML=
-  '<div class="empty">Internet/API connection unavailable. Refresh the page.</div>';
- }
+function extractObjects(code) {
+  const results = [];
+  const startRegex = /\bcmd\s*\(/g;
+  let match;
+
+  while ((match = startRegex.exec(code)) !== null) {
+    let start = code.indexOf("{", match.index);
+    if (start === -1 || start > match.index + 100) continue;
+
+    let depth = 0;
+    let quote = null;
+    let escaped = false;
+    let end = -1;
+
+    for (let i = start; i < code.length; i++) {
+      const char = code[i];
+
+      if (quote) {
+        if (escaped) {
+          escaped = false;
+        } else if (char === "\\") {
+          escaped = true;
+        } else if (char === quote) {
+          quote = null;
+        }
+        continue;
+      }
+
+      if (char === '"' || char === "'" || char === "\x60") {
+        quote = char;
+        continue;
+      }
+
+      if (char === "{") depth++;
+      if (char === "}") depth--;
+
+      if (depth === 0) {
+        end = i + 1;
+        break;
+      }
+    }
+
+    if (end !== -1) {
+      results.push(code.slice(start, end));
+      startRegex.lastIndex = end;
+    }
+  }
+
+  return results;
 }
 
-function setMode(value){
- mode=value;
- $("surahTab").classList.toggle("active",value==="surah");
- $("juzTab").classList.toggle("active",value==="juz");
- $("search").value="";
- renderList();
+function cleanText(value) {
+  return value
+    .replace(/\\n/g, " ")
+    .replace(/\\t/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 400);
 }
 
-function renderList(){
- let query=$("search").value.toLowerCase();
- let html="";
+function parseCommands(code, path) {
+  const objects = extractObjects(code);
+  const results = [];
 
- if(mode==="surah"){
-  surahs.filter(s=>
-   (s.englishName+" "+s.name+" "+s.number).toLowerCase().includes(query)
-  ).forEach(s=>{
-   html+=`
-   <button class="item ${selected===s.number?"active":""}"
-   onclick="loadQuran('surah',${s.number})">
-    <span class="number">${s.number}</span>
-    <span class="item-name">
-     <b>${escapeHTML(s.englishName)}</b>
-     <small>${s.numberOfAyahs} Ayahs · ${s.revelationType}</small>
-    </span>
-    <span class="arabic">${escapeHTML(s.name)}</span>
-   </button>`;
+  for (const obj of objects) {
+    let patterns = getArrayField(obj, "pattern");
+
+    if (!patterns.length) {
+      const pattern = getField(obj, "pattern");
+      if (pattern) patterns = [pattern];
+    }
+
+    if (!patterns.length) {
+      patterns = getArrayField(obj, "command");
+      if (!patterns.length) {
+        const command = getField(obj, "command");
+        if (command) patterns = [command];
+      }
+    }
+
+    if (!patterns.length) continue;
+
+    const description = cleanText(
+      getField(obj, "desc") ||
+      getField(obj, "description") ||
+      getField(obj, "usage") ||
+      getField(obj, "use")
+    );
+
+    const category = cleanText(
+      getField(obj, "category") || "General"
+    );
+
+    const usage = cleanText(
+      getField(obj, "usage") ||
+      getField(obj, "use") ||
+      patterns[0]
+    );
+
+    for (const pattern of patterns) {
+      if (!pattern || pattern.length > 100) continue;
+
+      results.push({
+        name: pattern.startsWith(".") ? pattern : "." + pattern,
+        description: description ||
+          "This command is available in Nobita MD. Its detailed usage has not been documented yet.",
+        usage: usage.startsWith(".") ? usage : "." + usage,
+        category,
+        file: path
+      });
+    }
+  }
+
+  return results;
+}
+
+async function githubFetch(url) {
+  const response = await fetch(url, {
+    headers: {
+      "Accept": "application/vnd.github+json"
+    }
   });
- }else{
-  for(let n=1;n<=30;n++){
-   if(!("para "+n+" juz "+n).includes(query))continue;
-   html+=`
-   <button class="item" onclick="loadQuran('juz',${n})">
-    <span class="number">${n}</span>
-    <span class="item-name"><b>Para ${n}</b><small>Juz ${n}</small></span>
-    <span class="arabic">الجزء ${n}</span>
-   </button>`;
-  }
- }
 
- $("chapterList").innerHTML=html||'<div class="empty">No results found.</div>';
+  if (!response.ok) {
+    throw new Error(
+      response.status === 403
+        ? "GitHub API rate limit reached. Please try again later."
+        : "GitHub request failed: " + response.status
+    );
+  }
+
+  return response.json();
 }
 
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+async function loadRepository() {
+  if (loading) return;
+  loading = true;
+
+  const container = document.getElementById("commands");
+  container.innerHTML =
+    '<div class="loader">Syncing with GitHub...</div>';
+
+  document.getElementById("statusText").textContent =
+    "Checking repository...";
+
+  try {
+    const repoData = await githubFetch(API);
+
+    const branch = repoData.default_branch || "main";
+
+    const treeData = await githubFetch(
+      `${API}/git/trees/${encodeURIComponent(branch)}?recursive=1`
+    );
+
+    if (treeData.truncated) {
+      throw new Error("Repository is too large for a complete automatic scan.");
+    }
+
+    const files = treeData.tree.filter(file => {
+      if (file.type !== "blob") return false;
+      if (!file.path.endsWith(".js")) return false;
+
+      const path = file.path.toLowerCase();
+
+      if (
+        path.includes("node_modules/") ||
+        path.includes(".github/") ||
+        path.startsWith("lib/") ||
+        path.startsWith("config/")
+      ) return false;
+
+      return (
+        path.startsWith("plugins/") ||
+        path.startsWith("commands/") ||
+        path.startsWith("extraplugins_/") ||
+        path.startsWith("extraplugins/") ||
+        path.startsWith("extra-plugins/") ||
+        path.startsWith("extra_plugins/")
+      );
+    });
+
+    const collected = [];
+
+    for (let i = 0; i < files.length; i += 8) {
+      const batch = files.slice(i, i + 8);
+
+      const responses = await Promise.all(
+        batch.map(async file => {
+          try {
+            const url =
+              `https://raw.githubusercontent.com/${OWNER}/${REPO}/${encodeURIComponent(branch)}/${file.path}`;
+
+            const response = await fetch(url);
+            if (!response.ok) return [];
+
+            const code = await response.text();
+            return parseCommands(code, file.path);
+          } catch (error) {
+            return [];
+          }
+        })
+      );
+
+      responses.forEach(items => collected.push(...items));
+    }
+
+    const unique = new Map();
+
+    collected.forEach(command => {
+      const key = command.name.toLowerCase();
+      if (!unique.has(key)) unique.set(key, command);
+    });
+
+    allCommands = [...unique.values()].sort(
+      (a, b) => a.name.localeCompare(b.name)
+    );
+
+    const commitData = await githubFetch(
+      `${API}/commits?per_page=1`
+    );
+
+    if (commitData.length) {
+      const commit = commitData[0];
+      lastCommit = commit.sha;
+
+      const date = new Date(
+        commit.commit.author.date
+      );
+
+      document.getElementById("updateInfo").textContent =
+        "Latest GitHub update: " +
+        date.toLocaleString() +
+        " | " +
+        commit.commit.message.split("\n")[0];
+    }
+
+    document.getElementById("totalCommands").textContent =
+      allCommands.length;
+
+    document.getElementById("totalFiles").textContent =
+      files.length;
+
+    document.getElementById("lastUpdate").textContent =
+      new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+    document.getElementById("statusText").textContent =
+      "Connected to GitHub";
+
+    document.getElementById("statusText").style.color =
+      "#57dca1";
+
+    updateCategories();
+    renderCommands();
+
+  } catch (error) {
+    container.innerHTML =
+      `<div class="error">${escapeHTML(error.message)}<br><br>
+      Check your repository visibility and GitHub API access.</div>`;
+
+    document.getElementById("statusText").textContent =
+      "Connection Error";
+
+    document.getElementById("statusText").style.color =
+      "#ff8888";
+
+    document.getElementById("updateInfo").textContent =
+      error.message;
+
+  } finally {
+    loading = false;
+  }
 }
 
-async function loadQuran(type,number){
- selected=type==="surah"?number:null;
- if(type==="surah")lastSurah=number;
- localStorage.setItem("hasanLastSurah",lastSurah);
+function updateCategories() {
+  const select = document.getElementById("category");
+  const current = select.value;
 
- $("verses").innerHTML='<div class="empty">Loading Quran...</div>';
+  const categories = [
+    ...new Set(allCommands.map(c => c.category))
+  ].sort();
 
- try{
-  const translation=$("translation").value;
-  let arabic,translated;
+  select.innerHTML =
+    '<option value="all">All Categories</option>';
 
-  if(type==="surah"){
-   const data=await api(
-    `/surah/${number}/editions/quran-uthmani,${translation}`
-   );
-   arabic=data[0];
-   translated=data[1];
-   $("readerTitle").textContent=
-    arabic.englishName+" · "+arabic.name;
-  }else{
-   const data=await api(
-    `/juz/${number}/editions/quran-uthmani,${translation}`
-   );
-   arabic=data[0];
-   translated=data[1];
-   $("readerTitle").textContent="Para "+number+" · Juz "+number;
-  }
-
-  $("readerInfo").textContent=arabic.ayahs.length+" Ayahs";
-
-  let html="";
-
-  if(type==="surah" && number!==1 && number!==9){
-   html+='<div class="bismillah arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>';
-  }
-
-  arabic.ayahs.forEach((a,i)=>{
-   const translationText=translated.ayahs[i]?.text||"";
-   html+=`
-   <article class="ayah">
-    <div class="ayah-text">${escapeHTML(a.text)}</div>
-    <div class="ayah-meta">
-     <span class="ayah-no">
-      Ayah ${a.numberInSurah||a.number}
-     </span>
-     <div>
-      <button class="small-btn"
-       onclick="playAyah(${a.number})">▶ Listen</button>
-      <button class="small-btn"
-       onclick="saveAyah(${a.number})">☆ Save</button>
-     </div>
-    </div>
-    <div class="translation">${escapeHTML(translationText)}</div>
-   </article>`;
+  categories.forEach(category => {
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = category;
+    select.appendChild(option);
   });
 
-  $("verses").innerHTML=html;
-  if(type==="surah")setAudio(number);
-  $("quran").scrollIntoView({behavior:"smooth"});
-
- }catch(e){
-  $("verses").innerHTML=
-   '<div class="empty">Unable to load Quran. Please try again.</div>';
- }
+  if (categories.includes(current)) {
+    select.value = current;
+  }
 }
 
-function reloadCurrent(){
- if(selected)loadQuran("surah",selected);
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 }
 
-function chooseQari(id){
- $("reciter").value=id;
- if(selected)setAudio(selected);
- go("quran");
+function renderCommands() {
+  const search = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+  const category =
+    document.getElementById("category").value;
+
+  const filtered = allCommands.filter(command => {
+    const matchesSearch =
+      command.name.toLowerCase().includes(search) ||
+      command.description.toLowerCase().includes(search) ||
+      command.file.toLowerCase().includes(search);
+
+    const matchesCategory =
+      category === "all" || command.category === category;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  document.getElementById("resultCount").textContent =
+    filtered.length + " commands found";
+
+  const container = document.getElementById("commands");
+
+  if (!filtered.length) {
+    container.innerHTML =
+      '<div class="empty">No commands found.</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(command => `
+    <article class="command">
+      <div class="command-top">
+        <div class="command-name">
+          ${escapeHTML(command.name)}
+        </div>
+        <span class="category">
+          ${escapeHTML(command.category)}
+        </span>
+      </div>
+
+      <p>${escapeHTML(command.description)}</p>
+
+      <div class="usage">
+        Usage: ${escapeHTML(command.usage)}
+      </div>
+
+      <div class="file">
+        Plugin: ${escapeHTML(command.file)}
+      </div>
+    </article>
+  `).join("");
 }
 
-function setAudio(number){
- const reciter=$("reciter").value;
- currentAudio=
- `https://cdn.islamic.network/quran/audio-surah/128/${reciter}/${number}.mp3`;
- $("player").src=currentAudio;
- $("audioStatus").textContent="Surah recitation is ready.";
-}
+// Initial sync
+loadRepository();
 
-function playSurah(){
- if(!currentAudio){
-  alert("Please select a Surah first.");
-  return;
- }
- $("player").play().catch(()=>alert("Audio could not start."));
-}
+// Automatic sync every 5 minutes
+setInterval(() => {
+  loadRepository();
+}, 5 * 60 * 1000);
 
-function playAyah(number){
- const reciter=$("reciter").value;
- $("player").src=
- `https://cdn.islamic.network/quran/audio/128/${reciter}/${number}.mp3`;
- $("audioStatus").textContent="Ayah audio: "+number;
- $("player").play().catch(()=>alert("Audio unavailable."));
-}
-
-function addCount(){
- tasbeeh++;
- $("count").textContent=tasbeeh;
-}
-function resetCount(){
- tasbeeh=0;
- $("count").textContent=0;
-}
-
-function saveAyah(number){
- let saved=JSON.parse(localStorage.getItem("hasanBookmarks")||"[]");
- if(!saved.includes(number))saved.push(number);
- localStorage.setItem("hasanBookmarks",JSON.stringify(saved));
- alert("Ayah saved successfully.");
-}
-
-function showBookmarks(){
- let saved=JSON.parse(localStorage.getItem("hasanBookmarks")||"[]");
- alert(saved.length?
- "Saved Ayah numbers: "+saved.join(", "):
- "You have not saved any Ayahs yet.");
-}
-
-function continueReading(){
- let number=Number(localStorage.getItem("hasanLastSurah"))||1;
- loadQuran("surah",number);
-}
-
-$("reciter").onchange=()=>{
- if(selected)setAudio(selected);
-};
-
-/* 99 Names of Allah - sample display.
-   Expand with a verified complete Asma ul Husna source. */
-
-const names=[
- ["الرَّحْمَٰنُ","Ar-Rahman","The Most Merciful"],
- ["الرَّحِيمُ","Ar-Raheem","The Especially Merciful"],
- ["الْمَلِكُ","Al-Malik","The King"],
- ["الْقُدُّوسُ","Al-Quddus","The Most Holy"],
- ["السَّلَامُ","As-Salam","The Source of Peace"],
- ["الْمُؤْمِنُ","Al-Mumin","The Giver of Faith"],
- ["الْمُهَيْمِنُ","Al-Muhaymin","The Guardian"],
- ["الْعَزِيزُ","Al-Aziz","The Almighty"],
- ["الْجَبَّارُ","Al-Jabbar","The Compeller"],
- ["الْمُتَكَبِّرُ","Al-Mutakabbir","The Supreme"]
-];
-
-function nextName(){
- nameIndex=(nameIndex+1)%names.length;
- const n=names[nameIndex];
- $("nameArabic").textContent=n[0];
- $("nameEnglish").textContent=n[1];
- $("nameMeaning").textContent=n[2];
-}
-
-init();
 </script>
 </body>
-</html>
+ </html>
+ 

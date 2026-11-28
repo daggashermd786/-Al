@@ -1,0 +1,15 @@
+{
+  "name": "bagga-sher-md",
+  "version": "1.0.0",
+  "description": "BAGGA SHER MD Server Generator",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": "20.x"
+  }
+            }

@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAGGA SHER MD</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#fff;font-family:Arial,sans-serif;padding:18px}
+.container{max-width:850px;margin:35px auto}
+header{text-align:center;margin-bottom:28px}
+header h1{color:#42a5ff;font-size:30px;letter-spacing:2px}
+header p{color:#aab5c9}
+.card{background:#111c30;padding:22px;border:1px solid #263650;border-radius:15px;margin-bottom:20px}
+h2{font-size:21px;margin:0 0 16px}
+label{display:block;margin:16px 0 8px;color:#c9d5e8}
+input,select{width:100%;padding:14px;border-radius:9px;border:1px solid #344762;background:#091426;color:white;font-size:16px;outline:none}
+button{padding:13px 17px;border:0;border-radius:9px;background:#1688ef;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.generate{width:100%;margin-top:20px;font-size:16px}
+.copyall{width:100%;margin-top:15px;background:#168b63}
+.server{background:#0a1628;padding:15px;border:1px solid #293c57;border-radius:10px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.server a{color:#56b5ff;text-decoration:none;word-break:break-all}
+.name{font-weight:bold;margin-bottom:8px}
+.status{font-size:12px;color:#49d99b;margin-top:7px}
+.error{font-size:13px;color:#ff8585;margin-top:8px}
+#progress{color:#64b9ff;margin-top:15px}
+.small{font-size:12px;color:#9baac0}
+.footer{text-align:center;color:#8291a9;padding:20px;font-size:12px}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<h1>BAGGA SHER MD</h1>
+<p>HEROKU MULTI SERVER GENERATOR</p>
+</header>
+
+<div class="card">
+<h2>Create Multiple Servers</h2>
+
+<label>Panel Password</label>
+<input id="password" type="password" placeholder="Enter your panel password">
+
+<label>Base Server Name</label>
+<input id="base" placeholder="Example: BAGGA" maxlength="20">
+
+<label>Total Servers</label>
+<select id="count">
+<option value="10">10 Servers</option>
+<option value="20">20 Servers</option>
+<option value="30">30 Servers</option>
+<option value="40">40 Servers</option>
+<option value="50">50 Servers</option>
+<option value="100">100 Servers</option>
+</select>
+
+<button class="generate" id="generate" onclick="generateServers()">
+CREATE HEROKU SERVERS
+</button>
+
+<div id="progress"></div>
+<div id="error"></div>
+</div>
+
+<div class="card">
+<h2>Created Servers</h2>
+<p class="small" id="total">Total: 0 Servers</p>
+
+<div id="servers"></div>
+
+<button class="copyall" onclick="copyAll()">
+COPY ALL SERVER LINKS
+</button>
+</div>
+
+<div class="footer">
+POWERED BY BAGGA SHER MD
+</div>
+</div>
+
+<script>
+let serverList = [];
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    alert('Copied successfully!');
+  } catch (e) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand('copy');
+    area.remove();
+    alert('Copied successfully!');
+  }
+}
+
+function renderServers() {
+  const container = document.getElementById('servers');
+  container.replaceChildren();
+
+  document.getElementById('total').textContent =
+    'Total: ' + serverList.length + ' Servers';
+
+  serverList.forEach(server => {
+    const item = document.createElement('div');
+    item.className = 'server';
+
+    const info = document.createElement('div');
+    const name = document.createElement('div');
+    name.className = 'name';
+    name.textContent = server.name;
+    info.appendChild(name);
+
+    if (server.url) {
+      const link = document.createElement('a');
+      link.href = server.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = server.url;
+      info.appendChild(link);
+
+      const status = document.createElement('div');
+      status.className = 'status';
+      status.textContent = 'Heroku app created';
+      info.appendChild(status);
+    } else {
+      const message = document.createElement('div');
+      message.className = 'error';
+      message.textContent = server.error || 'Creation failed';
+      info.appendChild(message);
+    }
+
+    item.appendChild(info);
+
+    if (server.url) {
+      const copy = document.createElement('button');
+      copy.textContent = 'COPY LINK';
+      copy.onclick = () => copyText(server.url);
+      item.appendChild(copy);
+    }
+
+    container.appendChild(item);
+  });
+}
+
+async function generateServers() {
+  const password = document.getElementById('password').value;
+  const base = document.getElementById('base').value
+    .trim().toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/[^a-z0-9-]/g, '')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+
+  const count = Number(document.getElementById('count').value);
+  const error = document.getElementById('error');
+  const progress = document.getElementById('progress');
+  const button = document.getElementById('generate');
+
+  error.textContent = '';
+  progress.textContent = '';
+
+  if (!password) {
+    error.textContent = 'Enter your panel password.';
+    return;
+  }
+
+  if (!base || base.length < 3 || base.length > 20) {
+    error.textContent = 'Enter a valid base name (3-20 characters).';
+    return;
+  }
+
+  if (!confirm('Create ' + count + ' Heroku apps using ' + base + '?')) {
+    return;
+  }
+
+  button.disabled = true;
+  serverList = [];
+  renderServers();
+
+  let created = 0;
+  let failed = 0;
+
+  try {
+    for (let i = 0; i < count; i++) {
+      const name = i === 0 ? base : base + i;
+
+      progress.textContent =
+        'Creating ' + (i + 1) + ' of ' + count + ': ' + name;
+
+      try {
+        const response = await fetch('/api/create', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({name, password})
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          failed++;
+          serverList.push({
+            name,
+            url: '',
+            error: data.error || 'Creation failed'
+          });
+
+          renderServers();
+
+          if (response.status === 401) {
+            progress.textContent = 'Panel password is incorrect.';
+            break;
+          }
+        } else {
+          created++;
+          serverList.push({
+            name: data.name,
+            url: data.url,
+            error: ''
+          });
+          renderServers();
+        }
+      } catch (e) {
+        failed++;
+        serverList.push({
+          name,
+          url: '',
+          error: 'Network error'
+        });
+        renderServers();
+      }
+    }
+
+    progress.textContent =
+      'Finished! Created: ' + created + ' | Failed: ' + failed;
+
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function copyAll() {
+  const links = serverList
+    .filter(s => s.url)
+    .map(s => s.name + ' - ' + s.url)
+    .join('\n');
+
+  if (!links) {
+    alert('No server links available.');
+    return;
+  }
+
+  copyText(links);
+}
+</script>
+</body>
+</html>

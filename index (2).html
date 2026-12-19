@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOBITA MD — Official Hub</title>
+<meta name="description" content="The official NOBITA MD hub. Join the WhatsApp channel or open the WhatsApp bot pairing-code website.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://husnainxmd.vercel.app/">
+<meta name="theme-color" content="#f4f7ff">
+<style>
+:root{--ink:#152342;--muted:#647394;--blue:#3867f5;--cyan:#26c9e8;--green:#0bb985}
+*{box-sizing:border-box}
+html{min-height:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;padding:30px 18px;display:grid;place-items:center;overflow-x:hidden;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 12%,rgba(86,174,255,.30),transparent 28%),radial-gradient(circle at 90% 20%,rgba(174,132,255,.27),transparent 27%),radial-gradient(circle at 78% 92%,rgba(59,224,193,.24),transparent 30%),linear-gradient(135deg,#edf5ff 0%,#f8faff 48%,#eaf8ff 100%)}
+body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
+body:before{width:270px;height:270px;left:-110px;bottom:5%;background:linear-gradient(135deg,#9de9ff88,#a6b7ff55)}
+body:after{width:330px;height:330px;right:-150px;top:8%;background:linear-gradient(135deg,#ffc4e888,#9edbff66)}
+.wrap{width:min(100%,650px);position:relative}
+.orbit{position:absolute;inset:-18px -14px;border:1px solid rgba(75,119,219,.18);border-radius:38px;transform:rotate(-1.2deg);pointer-events:none}
+.card{position:relative;overflow:hidden;padding:clamp(30px,7vw,58px) clamp(22px,6vw,54px) 32px;text-align:center;border:1px solid rgba(255,255,255,.9);border-radius:32px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(245,250,255,.82));box-shadow:0 30px 90px rgba(52,87,151,.18),0 7px 24px rgba(68,112,190,.10),inset 0 1px 0 #fff;backdrop-filter:blur(18px)}
+.card:before{content:"";position:absolute;left:-18%;top:-130px;width:136%;height:250px;background:linear-gradient(100deg,transparent,rgba(95,173,255,.13),rgba(184,148,255,.14),transparent);transform:rotate(-8deg);pointer-events:none}
+.brandmark{position:relative;width:94px;height:94px;margin:0 auto 22px;display:grid;place-items:center;border-radius:29px;color:white;font-size:43px;font-weight:950;letter-spacing:-3px;background:linear-gradient(140deg,#28d6d0 0%,#4388ff 48%,#9567f5 100%);box-shadow:0 14px 30px rgba(63,119,239,.28),inset 0 2px 2px rgba(255,255,255,.5)}
+.brandmark:after{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.42);border-radius:23px}
+.eyebrow{margin:0 0 10px;color:#6680b4;font-size:11px;font-weight:850;letter-spacing:3px}
+h1{position:relative;margin:0;color:#172b53;font-size:clamp(34px,9vw,56px);font-weight:950;line-height:1.04;letter-spacing:1.5px;text-shadow:0 3px 0 rgba(255,255,255,.9)}
+h1 span{color:#172b53;background:none;-webkit-text-fill-color:#172b53}
+.lead{max-width:430px;margin:17px auto 30px;color:var(--muted);font-size:15px;line-height:1.7}
+.rule{width:110px;height:5px;margin:0 auto 30px;border-radius:10px;background:linear-gradient(90deg,#21c8c5,#4488ff,#a36bec);box-shadow:0 3px 12px rgba(72,129,235,.24)}
+.links{display:grid;gap:16px}
+.link{position:relative;min-height:74px;padding:13px 20px;display:flex;align-items:center;justify-content:center;gap:14px;border-radius:19px;text-decoration:none;color:white;font-size:clamp(13px,3.3vw,16px);font-weight:900;letter-spacing:.55px;box-shadow:0 12px 24px rgba(35,75,140,.15),inset 0 1px 0 rgba(255,255,255,.36);transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.link:hover{transform:translateY(-4px);filter:saturate(1.12);box-shadow:0 17px 30px rgba(35,75,140,.22),inset 0 1px 0 rgba(255,255,255,.42)}
+.link:active{transform:translateY(-1px)}
+.channel{background:linear-gradient(105deg,#08a978,#13c99b 52%,#25cbbd)}
+.pairing{background:linear-gradient(105deg,#315ce8,#477ef8 55%,#765be9)}
+.icon{flex:0 0 43px;width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.19);border:1px solid rgba(255,255,255,.25);font-size:23px}
+.linktext{display:flex;flex-direction:column;gap:3px;text-align:left}
+.linktext small{font-size:10px;font-weight:700;letter-spacing:1.25px;opacity:.8}
+.arrow{margin-left:auto;font-size:23px;opacity:.85}
+.footer{margin:27px 0 0;color:#8a99b5;font-size:11px;font-weight:750;letter-spacing:2px}
+.spark{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px rgba(92,163,255,.5)}
+.s1{top:22%;left:8%}.s2{right:9%;top:34%;width:6px;height:6px}.s3{bottom:17%;left:13%;width:5px;height:5px}
+@media(max-width:420px){body{padding:24px 16px}.card{border-radius:25px}.brandmark{width:80px;height:80px;border-radius:25px}.link{min-height:68px;padding:11px 14px}.icon{width:39px;height:39px;flex-basis:39px}}
+@media(prefers-reduced-motion:reduce){.link{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="orbit" aria-hidden="true"></div>
+  <main class="card">
+    <i class="spark s1" aria-hidden="true"></i><i class="spark s2" aria-hidden="true"></i><i class="spark s3" aria-hidden="true"></i>
+    <div class="brandmark" aria-hidden="true">N</div>
+    <p class="eyebrow">WELCOME TO THE OFFICIAL HUB</p>
+    <h1>NOBITA <span>MD</span></h1>
+    <p class="lead">Your official destination for NOBITA MD updates and WhatsApp bot pairing access.</p>
+    <div class="rule" aria-hidden="true"></div>
+    <nav class="links" aria-label="Official NOBITA MD destinations">
+      <a class="link channel" href="https://whatsapp.com/channel/0029Vb8VNSsJJhzdMiT9wb1K" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">◉</span>
+        <span class="linktext"><small>STAY CONNECTED</small>OFFICIAL WHATSAPP CHANNEL</span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="link pairing" href="https://husnainxmd.vercel.app" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">⌘</span>
+        <span class="linktext"><small>WHATSAPP BOT ACCESS</small>GET PAIRING CODE</span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </nav>
+    <p class="footer">NOBITA MD · OFFICIAL LINKS</p>
+  </main>
+</div>
+</body>
+</html>
